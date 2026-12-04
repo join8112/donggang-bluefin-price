@@ -56,6 +56,27 @@ def model_frame(panel: pd.DataFrame | None = None) -> pd.DataFrame:
     p["log_fish"] = np.log(p["avg_fish_kg_all"].where(p["fish_count_coverage"] >= FISH_COVERAGE_MIN))
     p["era"] = pd.cut(p["season"], [e[1] - 1 for e in ERAS] + [ERAS[-1][2]], labels=[e[0] for e in ERAS])
     p["lag_log_price"] = p.groupby("season")["log_price"].transform(lambda s: s.shift(1).ffill())
+    p = _add_trade_day_lags(p)
+    return p
+
+
+def _add_trade_day_lags(p: pd.DataFrame) -> pd.DataFrame:
+    """以「前一個有交易的日子」為準的滯後項（設定 B）。
+
+    - ``log_supply_prev1``、``log_supply_prev2``：前 1、2 個有交易日子的 log 全市場供給（一定 > 0，不必加 1）。
+    - ``days_since_trade``：距上一個有交易的日子幾天（同一季內；季初第一個交易日為缺值）。
+    """
+    p = p.copy()
+    for col in ("log_supply_prev1", "log_supply_prev2", "days_since_trade"):
+        p[col] = np.nan
+    traded = p.loc[p["total_supply_kg"] > 0, ["season", "date", "total_supply_kg"]]
+    g = traded.groupby("season")
+    prev1 = g["total_supply_kg"].shift(1)
+    prev2 = g["total_supply_kg"].shift(2)
+    prev_date = g["date"].shift(1)
+    p.loc[traded.index, "log_supply_prev1"] = np.log(prev1)
+    p.loc[traded.index, "log_supply_prev2"] = np.log(prev2)
+    p.loc[traded.index, "days_since_trade"] = (traded["date"] - prev_date).dt.days
     return p
 
 
@@ -272,3 +293,80 @@ def recent_elasticity(frame: pd.DataFrame) -> Elasticity:
     s = price_sample(frame)
     res = fit_ols(s.loc[s["season"] >= 2020])
     return _elasticity(res, "OLS 2020–2026")
+
+
+# ---------------------------------------------------------------------------
+# 滯後項設定比較：日曆日（A） vs 前一個交易日 + 距上次交易天數（B）
+# ---------------------------------------------------------------------------
+LAG_SPECS: dict[str, str] = {
+    "A：日曆日滯後": "log1p_supply_l1 + log1p_supply_l2",
+    "B：交易日滯後＋距上次交易天數": "log_supply_prev1 + log_supply_prev2 + days_since_trade",
+}
+_COMMON_TERMS = "season_day + season_day2 + is_rain + C(dow)"
+
+
+def lag_comparison_sample(frame: pd.DataFrame) -> pd.DataFrame:
+    """兩種設定共用的樣本：有成交價、前一個交易價格與前兩個交易日的量都存在。"""
+    s = price_sample(frame)
+    return s.dropna(subset=["lag_log_price", "log_supply_prev1", "log_supply_prev2", "days_since_trade"])
+
+
+def compare_lag_specs(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """在相同樣本上比較兩種滯後設定。
+
+    Returns:
+        (β 與配適度表, 滯後項係數表)。β 表含全期間與 2020–2026 年；
+        ``cum_3day`` 是當天加前兩期供給係數的和（設定 A 的滯後項是 log(1+量)，相加只是近似）；
+        配適度用 adjusted R² 與 AIC（同樣本才可比較）。
+    """
+    s = lag_comparison_sample(frame)
+    beta_rows: list[dict[str, object]] = []
+    coef_rows: list[dict[str, object]] = []
+    for name, lags in LAG_SPECS.items():
+        formula = f"log_price ~ log_supply + {lags} + {_COMMON_TERMS} + C(season)"
+        for period, d in (("全期間", s), ("2020–2026", s.loc[s["season"] >= 2020])):
+            res = fit_ols(d, formula)
+            e = _elasticity(res, name)
+            # 三天累計效果：當天與前兩期供給係數相加（設定 B 的滯後項是 log 量，才能直接相加成彈性）
+            supply_terms = ["log_supply", *[t for t in lags.split(" + ") if "supply" in t]]
+            tt = res.t_test(" + ".join(supply_terms) + " = 0")
+            cum_lo, cum_hi = np.asarray(tt.conf_int()).ravel()
+            beta_rows.append(
+                {"設定": name, "期間": period, "beta": e.beta, "lo": e.lo, "hi": e.hi,
+                 "cum_3day": float(np.asarray(tt.effect).ravel()[0]), "cum_lo": cum_lo, "cum_hi": cum_hi,
+                 "adj_R2": res.rsquared_adj, "AIC": res.aic, "n": e.n}
+            )  # fmt: skip
+            if period == "全期間":
+                ci = res.conf_int()
+                for term in lags.split(" + "):
+                    coef_rows.append(
+                        {"設定": name, "變數": term, "coef": res.params[term], "lo": ci.loc[term, 0],
+                         "hi": ci.loc[term, 1], "p": res.pvalues[term]}
+                    )  # fmt: skip
+    return pd.DataFrame(beta_rows), pd.DataFrame(coef_rows)
+
+
+def backtest_lag_specs(frame: pd.DataFrame, test_seasons: range = range(2012, 2027)) -> pd.DataFrame:
+    """兩種滯後設定的預測模型（OLS 與 LightGBM）逐季回測，樣本相同。"""
+    s = lag_comparison_sample(frame).sort_values("date")
+    rows: list[dict[str, object]] = []
+    for name, lags in LAG_SPECS.items():
+        formula = f"log_price ~ lag_log_price + log_supply + {lags} + {_COMMON_TERMS}"
+        feats = ["lag_log_price", "log_supply", *lags.split(" + "), "season_day", "season_day2", "is_rain", "dow"]
+        for test in test_seasons:
+            tr, te = s.loc[s["season"] < test], s.loc[s["season"] == test]
+            if te.empty:
+                continue
+            y = te["log_price"].to_numpy()
+            gbm = lgb.LGBMRegressor(
+                n_estimators=300, learning_rate=0.03, num_leaves=15, min_child_samples=20,
+                subsample=0.8, subsample_freq=1, colsample_bytree=0.9, random_state=SEED, verbose=-1,
+            )  # fmt: skip
+            gbm.fit(tr[feats], tr["log_price"])
+            preds = {
+                "ols": smf.ols(formula, data=tr).fit().predict(te).to_numpy(),
+                "lgbm": gbm.predict(te[feats]),
+            }
+            for model, yhat in preds.items():
+                rows.append({"spec": name, "model": model, "season": test, "n": len(te), **_metrics(y, yhat)})
+    return pd.DataFrame(rows)
