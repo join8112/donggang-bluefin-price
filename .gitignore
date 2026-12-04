@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+# 原始 HTML 不進版控（可用 fetch_efish 重新產生）
+data/raw/**
+!data/raw/.gitkeep
