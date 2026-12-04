@@ -1,0 +1,49 @@
+# 太平洋黑鮪漁季規則與配額
+# 規則：每個數字都附來源網址；查不到的欄位留空（null），不要猜。
+# 最後查核：2026-12-04
+
+# WCPFC 分配給台灣的大型黑鮪（30 公斤以上）年度漁獲上限，單位公噸
+international_quota_t:
+  2019: 1709  # 民國 108–110 年 1,709 噸。https://news.pts.org.tw/article/699542
+  2020: 1709  # 同上
+  2021: 1709  # 同上
+  2022: 1965  # 民國 111 年起 1,965 噸。https://news.pts.org.tw/article/699542
+  2023: 1965  # 同上
+  2024: 1965  # https://www.cna.com.tw/news/aloc/202406100218.aspx
+  # 2025、2026：WCPFC 2024 年同意大型魚配額增加 50%（https://japantimes.co.jp/news/2024/12/04/japan/bluefin-tuna-catch-quotas），
+  # 推算台灣為 1,965 × 1.5 ≈ 2,947 噸，但尚未找到直接寫出台灣數字的來源，先留空。
+  2025: null
+  2026: null
+  # 2027、2028：2026-11-20 北方小組委員會同意大型魚再增 25%，報導稱台灣增加 737 噸（2,947 + 737 = 3,684）。
+  # 僅有二手報導，且尚待 WCPFC 年會正式通過，先留空。
+  # https://www.natureworldnews.com/articles/73996/20261123/bluefin-tuna-comeback-earns-japan-bigger-catch-limit.htm
+  2027: null
+  2028: null
+
+seasons:
+  2026:
+    domestic_total_quota_t: 2900        # 2026-02-13 公告。https://money.udn.com/money/story/7307/9366649
+    domestic_longline_quota_t: 2680     # 同上
+    tags_per_trip_before_70pct: {CT2: 8, CT3: 12, CT4: 15}  # 同上
+    tags_per_trip_after_70pct: {CT2: 3, CT3: 5, CT4: 7}     # 同上
+    single_trip_tag_system: null        # 規格寫「2026 首度實施單航次標籤申領」，查無來源；報導指標籤制度 2025 年已導入
+    ban_date: 2026-07-07                # 7 日 0 時起停捕（評論文章轉述）。https://udn.com/news/story/7339/9605991
+    first_tuna_auction_date: 2026-04-08 # https://www.ctee.com.tw/news/20260408701595-431401
+    first_tuna_price_per_kg: 10600      # 同上
+    first_tuna_weight_kg: 190           # 同上
+  2025:
+    domestic_total_quota_t: null
+    tag_system_introduced: true         # https://www.cna.com.tw/news/aloc/202502250280.aspx
+    stop_rule: "70% 縮減標籤、85% 公告停捕"  # 同上
+    ban_date: null                      # 查無確切日期；報導稱第一鮪後約 40 天接近配額 https://news.ltn.com.tw/news/life/breakingnews/5463419
+    first_tuna_auction_date: 2025-04-11 # https://www.cna.com.tw/news/aloc/202504110155.aspx
+    first_tuna_price_per_kg: 10300      # 同上；https://www.ctee.com.tw/news/20250411701563-431401
+    first_tuna_weight_kg: 224           # https://www.cna.com.tw/news/aloc/202504110155.aspx
+  2024:
+    domestic_total_quota_t: null
+    stop_rule: "達配額 90% 公告停捕"      # https://www.cna.com.tw/news/aloc/202406100218.aspx
+    ban_date: 2024-06-12                # 6/9 公告，6/12 0 時起停捕。同上；https://news.pts.org.tw/article/699270
+    first_tuna_auction_date: 2024-04-21 # efish 東港 2024-04-21 備註（屏東第一鮪拍賣）https://efish.fa.gov.tw/efish/statistics/daymultidayonemarketonefish.htm
+    first_tuna_price_per_kg: 10300      # 同上
+    first_tuna_weight_kg: 301           # 同上
+    note: "開捕約一個月就因配額將滿喊停；5 月下旬上岸量暴增、價格大跌"
