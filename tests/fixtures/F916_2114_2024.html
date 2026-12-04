@@ -1,6 +1,6 @@
 <!-- 測試用 fixture：2024（民國 113）東港 F916、太平洋黑鮪 2114 的 efish 查詢結果。
      資料表結構照抄 efish 回傳的 #listTable；數值為 2026-12-04 實際查詢所得，
-     備註欄只保留畫面上的截斷文字（完整備註需重新抓取）。 -->
+     備註欄 div 為畫面上的截斷文字；隱藏 input 只保留原備註中含「尾」的子句（用來測試尾數解析），完整備註需重新抓取。 -->
 <html><head><meta charset="utf-8"></head><body>
 <table id="listTable" class="bk_white tablesorter" border="1">
   <thead>
@@ -20,7 +20,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113321">黑鮪來了，...</div>
-        <input type="hidden" id="box-113321" value="黑鮪來了，...">
+        <input type="hidden" id="box-113321" value="今天有一尾在恆春外海的定置網中所捕獲的，雖然並不符黑鮪文化季第一尾資格，卻是今度上市首尾黑鮪，今年度屏東〔第一尾〕有新規定，又有一尾黑鮪上市">
       </td>
     </tr>
     <tr>
@@ -33,7 +33,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113418">中央氣象署...</div>
-        <input type="hidden" id="box-113418" value="中央氣象署...">
+        <input type="hidden" id="box-113418" value="黑鮪上市一尾重量498公斤肉質尚可平均850元，累計2尾">
       </td>
     </tr>
     <tr>
@@ -46,7 +46,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113419">鋒面遠離南...</div>
-        <input type="hidden" id="box-113419" value="鋒面遠離南...">
+        <input type="hidden" id="box-113419" value="黑鮪上市2尾415公斤，累計4尾913公斤">
       </td>
     </tr>
     <tr>
@@ -59,7 +59,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113420">南部地區多...</div>
-        <input type="hidden" id="box-113420" value="南部地區多...">
+        <input type="hidden" id="box-113420" value="黑鮪上市一尾216公斤雖然規格普通，累計5尾1129公斤">
       </td>
     </tr>
     <tr>
@@ -72,7 +72,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113421">2024[...</div>
-        <input type="hidden" id="box-113421" value="2024[...">
+        <input type="hidden" id="box-113421" value="累計6尾1430公斤">
       </td>
     </tr>
     <tr>
@@ -85,7 +85,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113422">昨天市場舉...</div>
-        <input type="hidden" id="box-113422" value="昨天市場舉...">
+        <input type="hidden" id="box-113422" value="黑鮪上市9尾1872公斤，最高價的一尾是重225公斤，今日的9尾中只有兩尾價達千元以上平均892元，累計15尾3302公斤，櫻花蝦上市9.4噸而捕撈期已進入尾聲">
       </td>
     </tr>
     <tr>
@@ -98,7 +98,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113423">返港鮪釣漁...</div>
-        <input type="hidden" id="box-113423" value="返港鮪釣漁...">
+        <input type="hidden" id="box-113423" value="黑鮪捕獲量漸增今天上市12尾2738公斤小增0.8噸，只有兩尾價達千元而有一尾規格太小，累計15尾3302公斤">
       </td>
     </tr>
     <tr>
@@ -111,7 +111,7 @@
       <td style="text-align:center">雨天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113424">鋒面通過各...</div>
-        <input type="hidden" id="box-113424" value="鋒面通過各...">
+        <input type="hidden" id="box-113424" value="黑鮪上市18尾3951公斤量增1.2噸，有6尾價達千元以上平均823上揚83元，累計45尾9991公斤">
       </td>
     </tr>
     <tr>
@@ -124,7 +124,7 @@
       <td style="text-align:center">雨天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113425">受鋒面影響...</div>
-        <input type="hidden" id="box-113425" value="受鋒面影響...">
+        <input type="hidden" id="box-113425" value="黑鮪上21尾4466公斤較昨天增半噸，千元以上魚貨只有2尾均價641回跌182，累計66尾14457公斤">
       </td>
     </tr>
     <tr>
@@ -137,7 +137,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113426">鋒面加上西...</div>
-        <input type="hidden" id="box-113426" value="鋒面加上西...">
+        <input type="hidden" id="box-113426" value="黑鮪逐漸進入盛魚期今日上市40尾8905公斤幾乎是增加一倍，供應量增千元以上魚貨只有4尾均價632僅小跌9元，累計106尾23362公斤">
       </td>
     </tr>
     <tr>
@@ -150,7 +150,7 @@
       <td style="text-align:center">雨天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113427">鋒面持續影...</div>
-        <input type="hidden" id="box-113427" value="鋒面持續影...">
+        <input type="hidden" id="box-113427" value="黑鮪上市29尾6500公斤量減2.4噸，千元以上魚貨有三尾平均690漲58元，累計135尾29862公斤">
       </td>
     </tr>
     <tr>
@@ -163,7 +163,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113430">市場連休兩...</div>
-        <input type="hidden" id="box-113430" value="市場連休兩...">
+        <input type="hidden" id="box-113430" value="黑鮪上市74尾15925公斤，累計209尾45787公斤">
       </td>
     </tr>
     <tr>
@@ -176,7 +176,7 @@
       <td style="text-align:center">雨天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-11351">梅雨季的第...</div>
-        <input type="hidden" id="box-11351" value="梅雨季的第...">
+        <input type="hidden" id="box-11351" value="黑鮪上市32尾7050公斤量減8.8噸，累計241尾52837公斤">
       </td>
     </tr>
     <tr>
@@ -189,7 +189,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-11352">東北季風...</div>
-        <input type="hidden" id="box-11352" value="東北季風...">
+        <input type="hidden" id="box-11352" value="黑鮪上市36尾8072公斤小增1噸量，累計277尾60909公斤">
       </td>
     </tr>
     <tr>
@@ -202,7 +202,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-11353">沿近海鮪釣...</div>
-        <input type="hidden" id="box-11353" value="沿近海鮪釣...">
+        <input type="hidden" id="box-11353" value="黑鮪僅上市23尾4832公斤量較昨天再減3.2噸，平均價622上漲56元累計300尾65741公斤">
       </td>
     </tr>
     <tr>
@@ -215,7 +215,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-11354">漁船數略減...</div>
-        <input type="hidden" id="box-11354" value="漁船數略減...">
+        <input type="hidden" id="box-11354" value="黑鮪上市21尾4318公斤僅小減半噸量，而逢假日市場買氣活絡有三尾肉質鮮度極好的價達千元以上，累計321尾70059公斤">
       </td>
     </tr>
     <tr>
@@ -228,7 +228,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-11356">昨天市場休...</div>
-        <input type="hidden" id="box-11356" value="昨天市場休...">
+        <input type="hidden" id="box-11356" value="黑鮪上市57尾11489公斤，有3尾價達千元以上平均637元行情尚佳，累計378尾81548公斤">
       </td>
     </tr>
     <tr>
@@ -241,7 +241,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-11357">返港漁船數...</div>
-        <input type="hidden" id="box-11357" value="返港漁船數...">
+        <input type="hidden" id="box-11357" value="今天只有25尾黑鮪上市量減6噸，有4尾價達千元以上均價690上揚53元量減價漲，累計403尾86884公斤">
       </td>
     </tr>
     <tr>
@@ -254,7 +254,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-11358">返港漁船數...</div>
-        <input type="hidden" id="box-11358" value="返港漁船數...">
+        <input type="hidden" id="box-11358" value="黑鮪只有上市29尾5701噸僅較昨天小增0.3噸，累計432尾92585公斤">
       </td>
     </tr>
     <tr>
@@ -267,7 +267,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-11359">今日返港漁...</div>
-        <input type="hidden" id="box-11359" value="今日返港漁...">
+        <input type="hidden" id="box-11359" value="黑鮪上市55尾10498公斤量比昨天多了近一倍，量增千元以上魚貨只有一尾均價611回跌96元，累計487尾103083公斤">
       </td>
     </tr>
     <tr>
@@ -280,7 +280,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113510">遠洋漁船數...</div>
-        <input type="hidden" id="box-113510" value="遠洋漁船數...">
+        <input type="hidden" id="box-113510" value="今年汛期以來黑鮪首度超過百尾，上市122尾24675公斤量增14噸是今日最大宗，累計609尾127758公斤">
       </td>
     </tr>
     <tr>
@@ -293,7 +293,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113511">返港漁船數...</div>
-        <input type="hidden" id="box-113511" value="返港漁船數...">
+        <input type="hidden" id="box-113511" value="黑鮪上市63尾12274公斤量只有昨天的一半，買氣活絡平均價577回升60元累計672尾140032公斤">
       </td>
     </tr>
     <tr>
@@ -306,7 +306,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113513">昨天市場休...</div>
-        <input type="hidden" id="box-113513" value="昨天市場休...">
+        <input type="hidden" id="box-113513" value="黑鮪上市76尾14414公斤，累計748尾154446公斤，另有一尾凍黑鮪規格極小只有93公斤">
       </td>
     </tr>
     <tr>
@@ -319,7 +319,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113514">30艘鮪釣...</div>
-        <input type="hidden" id="box-113514" value="30艘鮪釣...">
+        <input type="hidden" id="box-113514" value="黑鮪上市67尾12306公斤量減2噸，累計815尾166752公斤，上市3尾凍黑鮪239公斤規格小肉質也差，均價低於百元累計4尾332公斤">
       </td>
     </tr>
     <tr>
@@ -332,7 +332,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113515">返港漁船數...</div>
-        <input type="hidden" id="box-113515" value="返港漁船數...">
+        <input type="hidden" id="box-113515" value="黑鮪上市122尾22995公斤較昨天大增10噸，尾數又達百尾以上致平均價格首度跌至五百以下，平均451下跌85元累計937尾189747公斤">
       </td>
     </tr>
     <tr>
@@ -345,7 +345,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113516">返港漁船數...</div>
-        <input type="hidden" id="box-113516" value="返港漁船數...">
+        <input type="hidden" id="box-113516" value="黑鮪卜市113尾20829公斤量減2噸，連續第二日達百尾以上均價417下滑34元，累計1050尾210576公斤，凍黑鮪上4尾規格都極小只有343公斤，累計8尾675公斤">
       </td>
     </tr>
     <tr>
@@ -358,7 +358,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113517">返港鮪釣漁...</div>
-        <input type="hidden" id="box-113517" value="返港鮪釣漁...">
+        <input type="hidden" id="box-113517" value="黑鮪上市量創今年新高175尾32724公斤大增11噸，累計1225尾243300公斤">
       </td>
     </tr>
     <tr>
@@ -371,7 +371,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113518">氣象署發佈...</div>
-        <input type="hidden" id="box-113518" value="氣象署發佈...">
+        <input type="hidden" id="box-113518" value="今黑鮪上市量135尾25,153公斤較昨天減7.5噸，均價只有378元，累計1360尾268,453公斤">
       </td>
     </tr>
     <tr>
@@ -384,7 +384,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113520">梅雨鋒面影...</div>
-        <input type="hidden" id="box-113520" value="梅雨鋒面影...">
+        <input type="hidden" id="box-113520" value="黑鮪上市127尾22872公斤，量仍有百尾以上致價格持續偏低373元，累計1487尾291325公斤，凍黑鮪上市1尾231公斤規格佳，累計9尾906公斤">
       </td>
     </tr>
     <tr>
@@ -397,7 +397,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113521">返港鮪釣漁...</div>
-        <input type="hidden" id="box-113521" value="返港鮪釣漁...">
+        <input type="hidden" id="box-113521" value="黑鮪今年上市量首度超過兩百尾，203尾38404公斤量增15.5噸，累計1690尾329729公斤">
       </td>
     </tr>
     <tr>
@@ -410,7 +410,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113522">返港鮪釣漁...</div>
-        <input type="hidden" id="box-113522" value="返港鮪釣漁...">
+        <input type="hidden" id="box-113522" value="今天上市222尾40864公斤量增2.4噸是今日最大宗，累計1912尾370593公斤，另有一尾凍黑鮪136公斤以150成交，累計10尾1042公斤">
       </td>
     </tr>
     <tr>
@@ -423,7 +423,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113523">遠洋漁船數...</div>
-        <input type="hidden" id="box-113523" value="遠洋漁船數...">
+        <input type="hidden" id="box-113523" value="黑鮪上市252尾46960公斤續增6噸，累計2164尾417553公斤，凍黑鮪上市1尾203公斤，累計11尾1245公斤">
       </td>
     </tr>
     <tr>
@@ -436,7 +436,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113524">黑鮪捕撈量...</div>
-        <input type="hidden" id="box-113524" value="黑鮪捕撈量...">
+        <input type="hidden" id="box-113524" value="上市366尾續創今年新高量68403公斤也是今日最大宗魚種，累計2530尾485956公斤，凍黑鮪上市2尾311公斤，累計13尾1556公斤">
       </td>
     </tr>
     <tr>
@@ -449,7 +449,7 @@
       <td style="text-align:center">陰天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113525">返港鮪釣漁...</div>
-        <input type="hidden" id="box-113525" value="返港鮪釣漁...">
+        <input type="hidden" id="box-113525" value="黑鮪捕獲量仍多上市336尾61476公斤，累計2866尾547432公斤，凍黑鮪上市1尾160公斤仍以50極低價成交，累計14尾1716公斤">
       </td>
     </tr>
     <tr>
@@ -462,7 +462,7 @@
       <td style="text-align:center">雨天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113528">今年第1號...</div>
-        <input type="hidden" id="box-113528" value="今年第1號...">
+        <input type="hidden" id="box-113528" value="黑鮪上市299尾54887公斤，累計3165尾602319公斤，凍黑鮪上市3尾652公斤買氣受冰藏黑鮪影響，累計17尾2368公斤">
       </td>
     </tr>
     <tr>
@@ -475,7 +475,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113529">雨勢趨緩白...</div>
-        <input type="hidden" id="box-113529" value="雨勢趨緩白...">
+        <input type="hidden" id="box-113529" value="漁船數減黑鮪上市178尾33噸較昨天銳減21噸，累計3343尾635322公斤">
       </td>
     </tr>
     <tr>
@@ -488,7 +488,7 @@
       <td style="text-align:center">雨天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113530">鋒面影響南...</div>
-        <input type="hidden" id="box-113530" value="鋒面影響南...">
+        <input type="hidden" id="box-113530" value="黑鮪上市113尾20839公斤量減12噸，累計3456尾656161公斤，上市1尾凍黑鮪155公斤，累計18尾2523公斤">
       </td>
     </tr>
     <tr>
@@ -501,7 +501,7 @@
       <td style="text-align:center">陰天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113531">海面上又有...</div>
-        <input type="hidden" id="box-113531" value="海面上又有...">
+        <input type="hidden" id="box-113531" value="黑鮪上市228尾39746公斤較昨天大增近一倍，平均235回跌62元累計3684尾695907公斤">
       </td>
     </tr>
     <tr>
@@ -514,7 +514,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-11361">白天是晴朗...</div>
-        <input type="hidden" id="box-11361" value="白天是晴朗...">
+        <input type="hidden" id="box-11361" value="6月24日開始進入赤尾青蝦捕撈作業，黑鮪174尾29962公斤量減9.7噸，累計3858尾725869公斤">
       </td>
     </tr>
     <tr>
@@ -527,7 +527,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-11363">氣象署指出...</div>
-        <input type="hidden" id="box-11363" value="氣象署指出...">
+        <input type="hidden" id="box-11363" value="黑鮪上市192尾33897捕撈量還是不少，累計4050尾759766公斤，另凍黑鮪上市1尾105公斤，累計19尾2628公斤">
       </td>
     </tr>
     <tr>
@@ -540,7 +540,7 @@
       <td style="text-align:center">陰天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-11364">華南雲雨區...</div>
-        <input type="hidden" id="box-11364" value="華南雲雨區...">
+        <input type="hidden" id="box-11364" value="黑鮪上市139尾23983公斤量減9.9噸，累計4189尾783749公斤">
       </td>
     </tr>
     <tr>
@@ -553,7 +553,7 @@
       <td style="text-align:center">雨天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-11365">華南雲雨區...</div>
-        <input type="hidden" id="box-11365" value="華南雲雨區...">
+        <input type="hidden" id="box-11365" value="最大宗是黑鮪上市221尾37844公斤大增13.8噸，累計4410尾821593公斤，凍黑鮪上市14尾2116公斤均價123元，累計33尾4744公斤">
       </td>
     </tr>
     <tr>
@@ -566,7 +566,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-11366">氣象署表示...</div>
-        <input type="hidden" id="box-11366" value="氣象署表示...">
+        <input type="hidden" id="box-11366" value="今天黑鮪僅上市79尾13164公斤銳減24噸，均價298回升45元累計4489尾834757公斤，凍黑鮪上市2尾只有161公斤，累計35尾4905公斤">
       </td>
     </tr>
     <tr>
@@ -579,7 +579,7 @@
       <td style="text-align:center">陰天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-11367">低壓帶影響...</div>
-        <input type="hidden" id="box-11367" value="低壓帶影響...">
+        <input type="hidden" id="box-11367" value="黑鮪上市115尾18877公斤量增5.7噸，捕獲量又達百尾以上均價246行情回跌，累計4604尾853634公斤">
       </td>
     </tr>
     <tr>
@@ -592,7 +592,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-11368">市場明後天...</div>
-        <input type="hidden" id="box-11368" value="市場明後天...">
+        <input type="hidden" id="box-11368" value="最大宗黑鮪上市174尾28966公斤量增10噸">
       </td>
     </tr>
     <tr>
@@ -605,7 +605,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113611">農業部漁業...</div>
-        <input type="hidden" id="box-113611" value="農業部漁業...">
+        <input type="hidden" id="box-113611" value="黑鮪上市163尾26499公斤，累計4941尾909099公斤">
       </td>
     </tr>
     <tr>
@@ -618,7 +618,7 @@
       <td style="text-align:center">雨天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113612">對流隨著西...</div>
-        <input type="hidden" id="box-113612" value="對流隨著西...">
+        <input type="hidden" id="box-113612" value="黑鮪上市290尾46508公斤較昨天大增20噸，平均價格234下滑64元累計5231尾955607公斤，凍黑鮪上市10尾1202公斤，累計45尾6107公斤">
       </td>
     </tr>
     <tr>
@@ -631,7 +631,7 @@
       <td style="text-align:center">雨天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113613">持續受西南...</div>
-        <input type="hidden" id="box-113613" value="持續受西南...">
+        <input type="hidden" id="box-113613" value="今天成交307尾49355公斤小增2.8噸，累計5538尾1004962公斤">
       </td>
     </tr>
     <tr>
@@ -644,7 +644,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113614">捕撈黑鮪鮪...</div>
-        <input type="hidden" id="box-113614" value="捕撈黑鮪鮪...">
+        <input type="hidden" id="box-113614" value="黑鮪上市304尾47551公斤僅小減1.8噸，累計5842尾1052513公斤，凍黑鮪上市3尾446公斤均價仍低於百元，累計48尾6553公斤">
       </td>
     </tr>
     <tr>
@@ -657,7 +657,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113615">西南風沉降...</div>
-        <input type="hidden" id="box-113615" value="西南風沉降...">
+        <input type="hidden" id="box-113615" value="禁捕令生效第三天黑鮪上市238尾37194公斤量減10.3噸，累計6080尾1089707公斤">
       </td>
     </tr>
     <tr>
@@ -670,7 +670,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113617">西南風沉降...</div>
-        <input type="hidden" id="box-113617" value="西南風沉降...">
+        <input type="hidden" id="box-113617" value="今天上市162尾26063公斤，由於捕獲天數稍多部分漁船捕獲尾數也不少，累計6242尾1115770公斤，汛期也漸入尾聲的暑魚上市11.4噸">
       </td>
     </tr>
     <tr>
@@ -683,7 +683,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113618">返港漁船數...</div>
-        <input type="hidden" id="box-113618" value="返港漁船數...">
+        <input type="hidden" id="box-113618" value="黑鮪上市135尾20697公斤量減5.3噸，累計6377尾1136467公斤">
       </td>
     </tr>
     <tr>
@@ -696,7 +696,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113619">鋒面北抬遠...</div>
-        <input type="hidden" id="box-113619" value="鋒面北抬遠...">
+        <input type="hidden" id="box-113619" value="黑鮪上市104尾159237公斤量減4.7噸，累計6481尾1152394公斤">
       </td>
     </tr>
     <tr>
@@ -709,7 +709,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113620">隨著黑鮪捕...</div>
-        <input type="hidden" id="box-113620" value="隨著黑鮪捕...">
+        <input type="hidden" id="box-113620" value="黑鮪僅上市39尾6844公斤少了9噸，累計6520尾1159238公斤，暑魚汛期也進入尾聲仍有幾艘捕撈暑魚漁船返港">
       </td>
     </tr>
     <tr>
@@ -722,7 +722,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113621">返港漁船數...</div>
-        <input type="hidden" id="box-113621" value="返港漁船數...">
+        <input type="hidden" id="box-113621" value="黑鮪上市量減至20尾3559公斤量減3.2噸，累計6540尾1162797公斤，另上市19尾凍黑鮪2393公斤規格普遍偏小，累計67尾8946公斤">
       </td>
     </tr>
     <tr>
@@ -735,7 +735,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113625">天氣還是高...</div>
-        <input type="hidden" id="box-113625" value="天氣還是高...">
+        <input type="hidden" id="box-113625" value="仍有一尾黑鮪上市170公斤，累計6541尾1162967公斤，產銷班漁船作業第二日赤尾青蝦捕獲7.1噸較昨天量增一倍，最大宗則是汛期尾聲的暑魚上市13.7噸">
       </td>
     </tr>
     <tr>
@@ -748,7 +748,7 @@
       <td style="text-align:center">晴天  </td>
       <td style="text-align:left">
         <div style="display:inline" class="box-113626">漁船數再減...</div>
-        <input type="hidden" id="box-113626" value="漁船數再減...">
+        <input type="hidden" id="box-113626" value="仍有黑鮪上市7尾1168公斤，累計6548尾1164135公斤，產銷班漁船昨天所捕撈的赤尾青蝦規格太差價極低，今天漁船改以捕撈厚殼蝦無赤尾青蝦上市">
       </td>
     </tr>
   </tbody>

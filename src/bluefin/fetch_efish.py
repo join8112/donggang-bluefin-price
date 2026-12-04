@@ -28,6 +28,8 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
+from bluefin.remarks import extract_fish_counts
+
 logger = logging.getLogger(__name__)
 
 EFISH_URL = "https://efish.fa.gov.tw/efish/statistics/daymultidayonemarketonefish.htm"
@@ -188,8 +190,8 @@ def parse_efish_html(html: str) -> pd.DataFrame:
 
 
 def parse_file(path: Path, market: str, pid: str) -> pd.DataFrame:
-    """解析一個原始 HTML 檔，並加上市場與品種欄位。"""
-    df = parse_efish_html(path.read_text(encoding="utf-8"))
+    """解析一個原始 HTML 檔，加上市場與品種欄位，以及備註解析出的尾數與平均魚重。"""
+    df = extract_fish_counts(parse_efish_html(path.read_text(encoding="utf-8")))
     df.insert(1, "market", market)
     df.insert(2, "pid", pid)
     return df
