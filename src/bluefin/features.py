@@ -123,7 +123,7 @@ def add_season_features(panel: pd.DataFrame, rules: dict[str, Any]) -> pd.DataFr
 def add_calendar_features(panel: pd.DataFrame) -> pd.DataFrame:
     """星期幾（0 為週一）、週末、月份。"""
     out = panel.copy()
-    out["dow"] = out["date"].dt.dayofweek
+    out["dow"] = out["date"].dt.day_of_week
     out["is_weekend"] = out["dow"] >= 5
     out["month"] = out["date"].dt.month
     return out

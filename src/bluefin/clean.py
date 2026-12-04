@@ -25,7 +25,8 @@ import numpy as np
 import pandas as pd
 
 from bluefin.features import add_all_features, load_season_rules
-from bluefin.fetch_efish import INTERIM_DIR, MARKETS, RAW_DIR, parse_file
+from bluefin.fetch_efish import COLUMNS, INTERIM_DIR, MARKETS, RAW_DIR, parse_file
+from bluefin.remarks import extract_fish_counts
 
 logger = logging.getLogger(__name__)
 
@@ -65,7 +66,7 @@ def load_market_data(
 ) -> pd.DataFrame:
     """讀取所有已抓取年份的資料（長格式：每市場每交易日一列）。
 
-    優先從原始 HTML 重新解析（確保用最新的解析邏輯），沒有原始檔時才讀 interim CSV。
+    優先從原始 HTML 重新解析，沒有原始檔時讀 interim CSV；兩者都用目前的備註解析邏輯重算尾數。
     """
     markets = markets or list(MARKETS)
     frames: list[pd.DataFrame] = []
@@ -77,6 +78,9 @@ def load_market_data(
                 df = parse_file(raws[stem], m, pid)
             else:
                 df = pd.read_csv(csvs[stem], parse_dates=["date"], dtype={"pid": str})
+                # 用目前的解析邏輯重算尾數（CSV 可能是舊版解析的結果）
+                base = df[["date", "market", "pid", *COLUMNS[1:]]]
+                df = extract_fish_counts(base)
             if not df.empty:
                 frames.append(df)
     if not frames:
