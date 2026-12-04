@@ -35,7 +35,9 @@ seasons:
     domestic_total_quota_t: null
     tag_system_introduced: true         # https://www.cna.com.tw/news/aloc/202502250280.aspx
     stop_rule: "70% 縮減標籤、85% 公告停捕"  # 同上
-    ban_date: null                      # 查無確切日期；報導稱第一鮪後約 40 天接近配額 https://news.ltn.com.tw/news/life/breakingnews/5463419
+    ban_date: 2025-06-08                # 114 年 6 月 8 日 0 時起停捕（農業部公告，經搜尋摘要確認，雲端無法直接開啟原文）
+                                        # https://www.rootlaw.com.tw/LetterContent.aspx?LCode=22&SOID=253580
+                                        # 另：第一鮪後約 40 天就喊停 https://news.ltn.com.tw/news/life/breakingnews/5463419
     first_tuna_auction_date: 2025-04-11 # https://www.cna.com.tw/news/aloc/202504110155.aspx
     first_tuna_price_per_kg: 10300      # 同上；https://www.ctee.com.tw/news/20250411701563-431401
     first_tuna_weight_kg: 224           # https://www.cna.com.tw/news/aloc/202504110155.aspx

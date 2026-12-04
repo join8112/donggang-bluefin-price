@@ -14,11 +14,16 @@
 ```bash
 pip install -r requirements.txt
 pip install -e .
-python -m bluefin.fetch_efish --years 2024 --markets F916 --pids 2114
+python -m bluefin.fetch_efish --years 2000-2026 --markets F916 F270 F936 --pids 2114
+python -m bluefin.clean      # 產出 data/processed/daily_panel.parquet
 pytest
 ```
 
 抓取程式每次請求間隔 2 到 3 秒，已抓過的年份不重抓（當年度除外）。原始 HTML 存在 `data/raw/efish/`（不進版控），解析結果存在 `data/interim/efish/`。
+
+> efish 會擋海外 IP 的連線，雲端環境可能抓不到，請在台灣的網路下執行抓取。
+
+`bluefin.clean` 把三個市場合併成每天一列的面板（3 到 8 月，沒交易的日子補 0），並加上全市場供給、第一鮪旗標、季內天數、累計量與配額使用比例、月相與農曆日、天氣與備註關鍵字旗標，以及從備註解析出的尾數與平均魚重（`avg_fish_kg_*`，作為品質的代理變數；沒有尾數資料的市場不計入，涵蓋率見 `fish_count_coverage`）。
 
 `tests/fixtures/` 內附 2024 年東港的資料表樣本，沒有原始檔時測試會改用它。
 
